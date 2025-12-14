@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Business - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.header-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    color: white;
+    text-align: center;
+}
+
+.header-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.header-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+}
+
+/* Policy Card */
+.policy-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.policy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.policy-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid #f0f0f0;
+}
+
+.policy-icon {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+}
+
+.policy-title {
+    font-size: 2.2rem;
+    color: #1e3c72;
+    font-weight: 800;
+}
+
+.policy-content {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #555;
+}
+
+.policy-content p {
+    margin-bottom: 1.5rem;
+}
+
+.policy-content ul, .policy-content ol {
+    margin-left: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.policy-content li {
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+}
+
+.policy-content strong {
+    color: #1e3c72;
+    font-weight: 700;
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    border-left: 5px solid #ff6b6b;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    font-weight: 600;
+}
+
+.info-box {
+    background: linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%);
+    border-left: 5px solid #00b894;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+}
+
+.warning-box {
+    background: linear-gradient(135deg, #ffcccc 0%, #ffb3b3 100%);
+    border-left: 5px solid #e74c3c;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+}
+
+/* Contact Box */
+.contact-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: white;
+    margin-top: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.contact-item:last-child {
+    margin-bottom: 0;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    background: rgba(255,255,255,0.2);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.contact-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+
+/* Response Time */
+.response-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.response-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+    transition: all 0.3s;
+}
+
+.response-item:hover {
+    transform: scale(1.05);
+}
+
+.response-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.response-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.response-time {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-title {
+        font-size: 2rem;
+    }
+
+    .policy-card {
+        padding: 2rem;
+    }
+
+    .policy-title {
+        font-size: 1.8rem;
+    }
+
+    .response-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-section {
+        padding: 2rem;
+    }
+
+    .header-title {
+        font-size: 1.8rem;
+    }
+
+    .policy-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .policy-icon {
+        font-size: 2.5rem;
+        padding: 1rem;
+    }
+
+    .policy-title {
+        font-size: 1.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>Kemitraan</span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>Promosi</span>
+            </a>
+            <a href="polisi.html" class="nav-link active">
+                <span>Policy Business</span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="header-section">
+            <h1 class="header-title">📋 Policy Business</h1>
+            <p class="header-subtitle">Kebijakan dan Ketentuan Bisnis Pembesaran Ikan Air Tawar</p>
+        </section>
+
+        <!-- Deskripsi Usaha -->
+        <div class="policy-card">
+            <div class="policy-header">
+                <div class="policy-icon">🏢</div>
+                <h2 class="policy-title">Deskripsi Usaha</h2>
+            </div>
+            <div class="policy-content">
+                <p><strong>Pembesaran Ikan Air Tawar</strong> adalah usaha yang bergerak dalam bidang pembudidayaan dan penjualan ikan air tawar berkualitas premium serta penyediaan pakan ikan berkualitas tinggi.</p>
+                
+                <p><strong>Bidang Usaha Kami:</strong></p>
+                <ul>
+                    <li><strong>Penjualan Ikan Air Tawar:</strong> Menyediakan 6 jenis ikan konsumsi berkualitas (Lele, Nila, Gurame, Patin, Mas, dan Bawal) dengan berbagai ukuran sesuai kebutuhan pelanggan.</li>
+                    <li><strong>Penyediaan Pakan Ikan:</strong> Menjual 3 jenis pakan berkualitas tinggi (Pakan Apung, Pakan Tenggelam, dan Pakan Alami) yang diformulasikan khusus untuk pertumbuhan optimal.</li>
+                    <li><strong>Konsultasi Budidaya:</strong> Memberikan layanan konsultasi gratis kepada pelanggan mengenai teknik budidaya ikan yang baik dan benar.</li>
+                    <li><strong>Layanan Pengiriman:</strong> Melayani pengiriman ke seluruh wilayah dengan sistem packaging khusus untuk menjaga kualitas ikan tetap segar.</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>💼 NIB: 1234567890123456</strong><br>
+                    Usaha kami telah terdaftar resmi dan beroperasi sesuai dengan standar peraturan yang berlaku.
+                </div>
+
+                <p><strong>Komitmen Kami:</strong></p>
+                <ul>
+                    <li>Menyediakan ikan berkualitas tinggi dengan kesehatan terjamin</li>
+                    <li>Memberikan harga yang kompetitif dan transparan</li>
+                    <li>Pelayanan profesional dan responsif</li>
+                    <li>Pengiriman tepat waktu dengan packaging aman</li>
+                    <li>Konsultasi dan dukungan pasca pembelian</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Aturan Pemesanan -->
+        <div class="policy-card">
+            <div class="policy-header">
+                <div class="policy-icon">📝</div>
+                <h2 class="policy-title">Aturan Pemesanan</h2>
+            </div>
+            <div class="policy-content">
+                <p><strong>Untuk menjaga kualitas layanan, berikut adalah ketentuan pemesanan yang perlu diperhatikan:</strong></p>
+
+                <p><strong>1. Minimum Pemesanan:</strong></p>
+                <ul>
+                    <li>Ikan Air Tawar: Minimal pemesanan 5 kg per jenis ikan</li>
+                    <li>Pakan Ikan: Minimal pemesanan 10 kg per jenis pakan</li>
+                    <li>Untuk pemesanan di bawah minimum, silakan hubungi kami untuk diskusi lebih lanjut</li>
+                </ul>
+
+                <p><strong>2. Cara Pemesanan:</strong></p>
+                <ol>
+                    <li>Hubungi kami melalui WhatsApp: <strong>081374237200</strong></li>
+                    <li>Sebutkan jenis dan jumlah ikan/pakan yang ingin dipesan</li>
+                    <li>Konfirmasi alamat pengiriman dan waktu pengiriman yang diinginkan</li>
+                    <li>Tim kami akan memberikan total harga termasuk ongkos kirim</li>
+                    <li>Lakukan pembayaran sesuai instruksi</li>
+                    <li>Pesanan akan diproses setelah pembayaran dikonfirmasi</li>
+                </ol>
+
+                <p><strong>3. Waktu Pemesanan:</strong></p>
+                <ul>
+                    <li>Pemesanan diterima setiap hari</li>
+                    <li>Pemesanan yang masuk sebelum jam 14.00 WIB akan diproses di hari yang sama</li>
+                    <li>Pemesanan setelah jam 14.00 WIB akan diproses keesokan harinya</li>
+                </ul>
+
+                <div class="highlight-box">
+                    ⏰ <strong>Waktu Persiapan:</strong> Pesanan ikan membutuhkan waktu persiapan 1-2 hari kerja untuk memastikan kualitas dan kesegaran terbaik.
+                </div>
+
+                <p><strong>4. Pembayaran:</strong></p>
+                <ul>
+                    <li>Pembayaran dapat dilakukan melalui transfer bank atau e-wallet</li>
+                    <li>Pesanan akan diproses setelah bukti pembayaran diterima dan diverifikasi</li>
+                    <li>Untuk pemesanan dalam jumlah besar, dapat diatur sistem pembayaran khusus</li>
+                </ul>
+
+                <p><strong>5. Pengiriman:</strong></p>
+                <ul>
+                    <li>Gratis ongkir untuk wilayah Pekanbaru (pemesanan minimal 20 kg)</li>
+                    <li>Pengiriman luar kota menggunakan jasa ekspedisi terpercaya</li>
+                    <li>Packaging khusus dengan oksigen untuk menjaga kesegaran ikan</li>
+                    <li>Estimasi waktu pengiriman akan dikonfirmasi saat pemesanan</li>
+                </ul>
+
+                <div class="warning-box">
+                    ⚠️ <strong>Penting:</strong> Pastikan alamat pengiriman lengkap dan nomor telepon aktif untuk memudahkan proses pengiriman.
+                </div>
+            </div>
+        </div>
+
+        <!-- Return (Pengembalian) -->
+        <div class="policy-card">
+            <div class="policy-header">
+                <div class="policy-icon">↩️</div>
+                <h2 class="policy-title">Kebijakan Return (Pengembalian)</h2>
+            </div>
+            <div class="policy-content">
+                <p><strong>Kami berkomitmen untuk memberikan produk berkualitas terbaik. Berikut adalah kebijakan pengembalian kami:</strong></p>
+
+                <p><strong>Kondisi yang Dapat Diklaim:</strong></p>
+                <ul>
+                    <li><strong>Ikan Mati Saat Tiba:</strong> Jika lebih dari 20% ikan mati saat tiba di lokasi tujuan</li>
+                    <li><strong>Ikan Sakit:</strong> Jika ikan menunjukkan tanda-tanda penyakit yang jelas saat diterima</li>
+                    <li><strong>Kesalahan Pengiriman:</strong> Jika jenis atau jumlah ikan tidak sesuai pesanan</li>
+                    <li><strong>Pakan Rusak:</strong> Jika kemasan pakan rusak atau produk kadaluarsa</li>
+                </ul>
+
+                <p><strong>Prosedur Klaim:</strong></p>
+                <ol>
+                    <li>Segera hubungi kami maksimal <strong>2 jam setelah barang diterima</strong></li>
+                    <li>Sertakan foto/video kondisi ikan/pakan sebagai bukti</li>
+                    <li>Foto/video harus menunjukkan kondisi packaging dan isi pesanan dengan jelas</li>
+                    <li>Tim kami akan melakukan verifikasi dalam 1x24 jam</li>
+                    <li>Setelah verifikasi disetujui, kami akan mengirim penggantian atau refund sesuai kesepakatan</li>
+                </ol>
+
+                <div class="warning-box">
+                    <strong>⚠️ Klaim Tidak Dapat Diproses Jika:</strong>
+                    <ul style="margin-top: 1rem; margin-bottom: 0;">
+                        <li>Laporan melebihi 2 jam setelah penerimaan barang</li>
+                        <li>Tidak ada dokumentasi foto/video yang jelas</li>
+                        <li>Kematian ikan disebabkan kesalahan perlakuan penerima</li>
+                        <li>Kerusakan terjadi karena alamat pengiriman tidak lengkap/salah</li>
+                    </ul>
+                </div>
+
+                <p><strong>Penggantian dan Refund:</strong></p>
+                <ul>
+                    <li><strong>Penggantian Produk:</strong> Kami akan mengirim produk pengganti dengan kualitas yang sama atau lebih baik</li>
+                    <li><strong>Refund Sebagian:</strong> Untuk klaim yang disetujui, refund akan disesuaikan dengan persentase kerusakan</li>
+                    <li><strong>Refund Penuh:</strong> Hanya untuk kesalahan pengiriman yang sepenuhnya dari pihak kami</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>💡 Tips Pencegahan:</strong>
+                    <ul style="margin-top: 1rem; margin-bottom: 0;">
+                        <li>Pastikan ada orang di lokasi saat pengiriman tiba</li>
+                        <li>Segera buka dan periksa kondisi pesanan</li>
+                        <li>Dokumentasikan proses pembukaan paket</li>
+                        <li>Jangan pindahkan ikan ke kolam sebelum memastikan kondisinya baik</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontak Person -->
+        <div class="policy-card">
+            <div class="policy-header">
+                <div class="policy-icon">👤</div>
+                <h2 class="policy-title">Kontak Person</h2>
+            </div>
+            <div class="policy-content">
+                <p><strong>Untuk informasi lebih lanjut, pemesanan, atau konsultasi, Anda dapat menghubungi kami melalui:</strong></p>
+
+                <div class="contact-box">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <div>
+                            <strong>WhatsApp (Preferred)</strong><br>
+                            <a href="https://wa.me/6281374237200" class="contact-link" target="_blank">081374237200</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:ilhamramadhan110304@gmail.com" class="contact-link">ilhamramadhan110304@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🏠</span>
+                        <div>
+                            <strong>Alamat Kantor</strong><br>
+                            Jl. Budidaya Ikan No. 123, Pekanbaru, Riau 28282
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">⏰</span>
+                        <div>
+                            <strong>Jam Operasional</strong><br>
+                            Senin - Sabtu: 08.00 - 17.00 WIB<br>
+                            Minggu: 08.00 - 12.00 WIB
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <strong>💬 Customer Service Kami Siap Membantu:</strong>
+                    <ul style="margin-top: 1rem; margin-bottom: 0;">
+                        <li>Konsultasi pemilihan jenis ikan sesuai kebutuhan</li>
+                        <li>Informasi harga dan ketersediaan stok</li>
+                        <li>Panduan budidaya ikan untuk pemula</li>
+                        <li>Rekomendasi pakan dan perawatan ikan</li>
+                        <li>Informasi program kemitraan dan promosi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layanan Tanggapan -->
+        <div class="policy-card">
+            <div class="policy-header">
+                <div class="policy-icon">💬</div>
+                <h2 class="policy-title">Layanan Tanggapan</h2>
+            </div>
+            <div class="policy-content">
+                <p><strong>Kami berkomitmen untuk memberikan respons cepat dan solusi terbaik untuk setiap pertanyaan atau keluhan Anda.</strong></p>
+
+                <p><strong>Waktu Respons Kami:</strong></p>
+                <div class="response-grid">
+                    <div class="response-item">
+                        <div class="response-icon">⚡</div>
+                        <div class="response-title">WhatsApp</div>
+                        <div class="response-time">Respons: &lt; 30 Menit</div>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-icon">📧</div>
+                        <div class="response-title">Email</div>
+                        <div class="response-time">Respons: 1-3 Jam</div>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-icon">🔄</div>
+                        <div class="response-title">Komplain/Klaim</div>
+                        <div class="response-time">Verifikasi: 1x24 Jam</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem;"><strong>Kategori Layanan Tanggapan:</strong></p>
+                
+                <p><strong>1. Layanan Informasi Produk:</strong></p>
+                <ul>
+                    <li>Informasi detail spesifikasi ikan dan pakan</li>
+                    <li>Ketersediaan stok real-time</li>
+                    <li>Rekomendasi produk sesuai kebutuhan</li>
+                    <li>Informasi harga dan promo terkini</li>
+                </ul>
+
+                <p><strong>2. Konsultasi Budidaya (GRATIS):</strong></p>
+                <ul>
+                    <li>Teknik pemeliharaan ikan yang baik</li>
+                    <li>Manajemen kualitas air kolam</li>
+                    <li>Pencegahan dan penanganan penyakit ikan</li>
+                    <li>Strategi pemberian pakan yang efisien</li>
+                    <li>Tips meningkatkan produktivitas budidaya</li>
+                </ul>
+
+                <p><strong>3. Penanganan Keluhan:</strong></p>
+                <ul>
+                    <li>Penerimaan keluhan dengan ramah dan profesional</li>
+                    <li>Investigasi menyeluruh terhadap setiap keluhan</li>
+                    <li>Solusi cepat dan adil untuk semua pihak</li>
+                    <li>Follow-up untuk memastikan kepuasan pelanggan</li>
+                </ul>
+
+                <p><strong>4. Dukungan Pasca Pembelian:</strong></p>
+                <ul>
+                    <li>Panduan awal perawatan ikan setelah pembelian</li>
+                    <li>Tips aklimatisasi ikan ke kolam baru</li>
+                    <li>Rekomendasi jadwal pemberian pakan</li>
+                    <li>Monitoring pertumbuhan dan kesehatan ikan</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>🎯 Komitmen Layanan Kami:</strong>
+                    <ul style="margin-top: 1rem; margin-bottom: 0;">
+                        <li>Respons cepat dan akurat untuk setiap pertanyaan</li>
+                        <li>Solusi yang adil dan menguntungkan semua pihak</li>
+                        <li>Transparansi dalam setiap proses komunikasi</li>
+                        <li>Profesionalisme dalam setiap interaksi</li>
+                        <li>Komitmen untuk kepuasan pelanggan jangka panjang</li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <strong>📞 Hubungi Kami Kapan Saja!</strong><br>
+                    Tim customer service kami siap melayani Anda selama jam operasional. Untuk pertanyaan mendesak di luar jam kerja, silakan kirim pesan WhatsApp dan kami akan

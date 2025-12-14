@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaduan - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 4rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    color: white;
+    text-align: center;
+}
+
+.hero-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+/* Section */
+.section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 2rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+}
+
+.section-icon {
+    font-size: 2.5rem;
+}
+
+/* Petugas Cards */
+.petugas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.petugas-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+}
+
+.petugas-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(102,126,234,0.4);
+}
+
+.petugas-avatar {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.petugas-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.petugas-role {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.petugas-info {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+/* Alur Pengaduan */
+.alur-container {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.alur-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-radius: 15px;
+    border-left: 5px solid #1e3c72;
+    transition: all 0.3s;
+}
+
+.alur-step:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.step-number {
+    min-width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(30,60,114,0.3);
+}
+
+.step-content h3 {
+    color: #1e3c72;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.step-content p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Kategori Pengaduan */
+.kategori-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.kategori-item {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    color: white;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+}
+
+.kategori-item:hover {
+    transform: scale(1.05);
+}
+
+.kategori-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.kategori-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Kontak Cards */
+.kontak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.kontak-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    border: 3px solid #1e3c72;
+    transition: all 0.3s;
+}
+
+.kontak-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(30,60,114,0.2);
+}
+
+.kontak-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.kontak-title {
+    font-size: 1.5rem;
+    color: #1e3c72;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.kontak-detail {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.kontak-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.kontak-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+}
+
+/* Response Time */
+.response-box {
+    background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+    border-radius: 15px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(254,202,87,0.3);
+}
+
+.response-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.response-title {
+    font-size: 2rem;
+    color: #1e3c72;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.response-time {
+    font-size: 3rem;
+    color: #1e3c72;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.response-desc {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Info Box */
+.info-box {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left: 5px solid #4caf50;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+.info-box-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.3rem;
+    color: #2e7d32;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.info-box-content {
+    color: #1b5e20;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.info-box-content ul {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.info-box-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-section {
+        padding: 3rem 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .petugas-grid,
+    .kontak-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-icon {
+        font-size: 3.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .section {
+        padding: 2rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .alur-step {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .step-number {
+        margin: 0 auto;
+    }
+
+    .response-time {
+        font-size: 2.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>Kemitraan</span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>Promosi</span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>Policy Business</span>
+            </a>
+            <a href="pengiriman.html" class="nav-link">
+                <span>Pengiriman</span>
+            </a>
+            <a href="pengaduan.html" class="nav-link active">
+                <span>Pengaduan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-icon">📢</div>
+            <h1 class="hero-title">Pusat Pengaduan Pelanggan</h1>
+            <p class="hero-subtitle">Kami berkomitmen untuk memberikan pelayanan terbaik. Suara Anda adalah prioritas kami untuk terus berkembang dan meningkatkan kualitas layanan.</p>
+        </section>
+
+        <!-- Petugas Pengaduan -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">👥</span>
+                Tim Petugas Pengaduan
+            </h2>
+            <p style="color: #666; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                Tim profesional kami siap membantu menyelesaikan setiap pengaduan dengan cepat, ramah, dan solutif.
+            </p>
+
+            <div class="petugas-grid">
+                <div class="petugas-card">
+                    <div class="petugas-avatar">👨‍💼</div>
+                    <div class="petugas-name">Budi Santoso</div>
+                    <div class="petugas-role">Kepala Customer Service</div>
+                    <div class="petugas-info">
+                        📞 081234567891<br>
+                        📧 budi.cs@pembesaranikan.com<br>
+                        ⏰ Senin-Sabtu, 08:00-17:00
+                    </div>
+                </div>
+
+                <div class="petugas-card">
+                    <div class="petugas-avatar">👩‍💼</div>
+                    <div class="petugas-name">Siti Aminah</div>
+                    <div class="petugas-role">Staff Pengaduan Kualitas</div>
+                    <div class="petugas-info">
+                        📞 081234567892<br>
+                        📧 siti.quality@pembesaranikan.com<br>
+                        ⏰ Senin-Sabtu, 08:00-17:00
+                    </div>
+                </div>
+
+                <div class="petugas-card">
+                    <div class="petugas-avatar">👨‍💻</div>
+                    <div class="petugas-name">Ahmad Fauzi</div>
+                    <div class="petugas-role">Staff Pengaduan Pengiriman</div>
+                    <div class="petugas-info">
+                        📞 081234567893<br>
+                        📧 ahmad.delivery@pembesaranikan.com<br>
+                        ⏰ Senin-Sabtu, 08:00-17:00
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alur Pengaduan -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🔄</span>
+                Alur Proses Pengaduan
+            </h2>
+            <p style="color: #666; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                Ikuti langkah-langkah berikut untuk menyampaikan pengaduan Anda dengan mudah dan efektif:
+            </p>
+
+            <div class="alur-container">
+                <div class="alur-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Penyampaian Pengaduan</h3>
+                        <p>Sampaikan pengaduan Anda melalui saluran yang tersedia: WhatsApp, Email, Telepon, atau datang langsung ke kantor kami. Sertakan detail lengkap mengenai permasalahan, nomor pesanan, dan bukti pendukung seperti foto atau video.</p>
+                    </div>
+                </div>
+
+                <div class="alur-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Penerimaan & Registrasi</h3>
+                        <p>Tim kami akan menerima dan mencatat pengaduan Anda ke dalam sistem. Anda akan mendapatkan nomor tiket pengaduan sebagai bukti bahwa laporan Anda telah kami terima dan sedang diproses.</p>
+                    </div>
+                </div>
+
+                <div class="alur-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Verifikasi & Investigasi</h3>
+                        <p>Petugas terkait akan melakukan verifikasi data dan investigasi mendalam terhadap pengaduan Anda. Kami akan menghubungi Anda jika memerlukan informasi tambahan untuk mempercepat proses penyelesaian.</p>
+                    </div>
+                </div>
+
+                <div class="alur-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Penyelesaian Masalah</h3>
+                        <p>Tim kami akan mengambil tindakan korektif sesuai dengan temuan investigasi. Solusi dapat berupa penggantian produk, refund, kompensasi, atau perbaikan layanan sesuai kebijakan perusahaan.</p>
+                    </div>
+                </div>
+
+                <div class="alur-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Konfirmasi & Follow Up</h3>
+                        <p>Kami akan menginformasikan hasil penyelesaian kepada Anda dan memastikan Anda puas dengan solusi yang diberikan. Tim kami akan melakukan follow-up untuk memastikan tidak ada masalah lanjutan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">
+                    <span>💡</span>
+                    <span>Tips Mengajukan Pengaduan Efektif</span>
+                </div>
+                <div class="info-box-content">
+                    <ul>
+                        <li>Sertakan nomor pesanan atau invoice untuk mempercepat identifikasi</li>
+                        <li>Jelaskan kronologi masalah secara rinci dan jelas</li>
+                        <li>Lampirkan bukti pendukung seperti foto produk, screenshot, atau video</li>
+                        <li>Berikan kontak yang aktif agar kami dapat menghubungi Anda dengan mudah</li>
+                        <li>Sampaikan harapan solusi yang Anda inginkan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kategori Pengaduan -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                Kategori Pengaduan
+            </h2>
+            <p style="color: #666; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                Kami menerima berbagai jenis pengaduan untuk memastikan kepuasan pelanggan:
+            </p>
+
+            <div class="kategori-grid">
+                <div class="kategori-item">
+                    <div class="kategori-icon">🐟</div>
+                    <div class="kategori-title">Kualitas Produk</div>
+                </div>
+
+                <div class="kategori-item">
+                    <div class="kategori-icon">📦</div>
+                    <div class="kategori-title">Pengiriman</div>
+                </div>
+
+                <div class="kategori-item">
+                    <div class="kategori-icon">💰</div>
+                    <div class="kategori-title">Pembayaran</div>
+                </div>
+
+                <div class="kategori-item">
+                    <div class="kategori-icon">👥</div>
+                    <div class="kategori-title">Pelayanan</div>
+                </div>
+
+                <div class="kategori-item">
+                    <div class="kategori-icon">📝</div>
+                    <div class="kategori-title">Pesanan</div>
+                </div>
+
+                <div class="kategori-item">
+                    <div class="kategori-icon">⚖️</div>
+                    <div class="kategori-title">Lainnya</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Pengaduan -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">📞</span>
+                Saluran Pengaduan
+            </h2>
+            <p style="color: #666; font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                Pilih saluran komunikasi yang paling nyaman untuk Anda:
+            </p>
+
+            <div class="kontak-grid">
+                <div class="kontak-card">
+                    <div class="kontak-icon">💬</div>
+                    <div class="kontak-title">WhatsApp</div>
+                    <div class="kontak-detail">
+                        Layanan chat cepat 24/7<br>
+                        <strong>081374237200</strong>
+                    </div>
+                    <a href="https://wa.me/6281374237200?text=Halo,%20saya%20ingin%20menyampaikan%20pengaduan" class="kontak-btn" target="_blank">Hubungi Sekarang</a>
+                </div>
+
+                <div class="kontak-card">
+                    <div class="kontak-icon">📧</div>
+                    <div class="kontak-title">Email</div>
+                    <div class="kontak-detail">
+                        Kirim pengaduan tertulis<br>
+                        <strong>ilhamramadhan110304@gmail.com</strong>
+                    </div>
+                    <a href="mailto:ilhamramadhan110304@gmail.com?subject=Pengaduan%20Pelanggan" class="kontak-btn">Kirim Email</a>
+                </div>
+
+                <div class="kontak-card">
+                    <div class="kontak-icon">📞</div>
+                    <div class="kontak-title">Telepon</div>
+                    <div class="kontak-detail">
+                        Hubungi langsung<br>
+                        <strong>081374237200</strong><br>
+                        Senin-Sabtu: 08:00-17:00 WIB
+                    </div>
+                    <a href="tel:+6281374237200" class="kontak-btn">Telepon</a>
+                </div>
+
+                <div class="kontak-card">
+                    <div class="kontak-icon">🏢</div>
+                    <div class="kontak-title">Kunjungi Kantor</div>
+                    <div class="kontak-detail">
+                        Jl. Budidaya Ikan No. 123<br>
+                        Pekanbaru, Riau 28282<br>
+                        Senin-Sabtu: 08:00-17:00 WIB
+                    </div>
+                    <a href="map.html" class="kontak-btn">Lihat Lokasi</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waktu Respon -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">⏱️</span>
+                Waktu Respon Pengaduan
+            </h2>
+
+            <div class="response-box">
+                <div class="response-icon">⚡</div>
+                <div class="response-title">Respon Cepat Terjamin</div>
+                <div class="response-time">1x24 Jam</div>
+                <div class="response-desc">
+                    Pengaduan Anda akan mendapat respon maksimal dalam waktu 1x24 jam (hari kerja)<br>
+                    <strong>WhatsApp: Respon dalam 2-4 jam</strong> | <strong>Email: Respon dalam 1x24 jam</strong><br>
+                    Penyelesaian lengkap: 3-7 hari kerja tergantung kompleksitas kasus
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <div class="info-box-title">
+                    <span>🎯</span>
+                    <span>Komitmen Kami</span>
+                </div>
+                <div class="info-box-content">
+                    <ul>
+                        <li><strong>Respon Awal:</strong> Maksimal 1x24 jam hari kerja</li>

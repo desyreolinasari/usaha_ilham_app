@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promosi Spesial - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Banner with Animation */
+.promo-hero {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    border-radius: 25px;
+    padding: 4rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(255,107,107,0.4);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.promo-hero::before {
+    content: '🎉';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.1;
+    top: -50px;
+    right: -50px;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.promo-hero h1 {
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.promo-subtitle {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.countdown-timer {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    display: inline-block;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border-radius: 2px;
+}
+
+/* Promo Cards Grid */
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.promo-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.promo-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.promo-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+    z-index: 10;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.promo-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.promo-card:hover .promo-image {
+    transform: scale(1.1);
+}
+
+.promo-content {
+    padding: 2rem;
+}
+
+.promo-title {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.promo-description {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.old-price {
+    font-size: 1.3rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.new-price {
+    font-size: 2.2rem;
+    color: #ff6b6b;
+    font-weight: 800;
+}
+
+.discount-badge {
+    background: #feca57;
+    color: #1e3c72;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.promo-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.promo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+}
+
+/* Video Section */
+.video-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin-top: 2rem;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Online Store Section */
+.store-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.store-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2.5rem;
+    text-align: center;
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+    text-decoration: none;
+    display: block;
+}
+
+.store-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(102,126,234,0.5);
+}
+
+.store-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.store-name {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.store-description {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Offline Promo Section */
+.offline-promo {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.offline-promo h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.offline-benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefit-item {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    transition: all 0.3s;
+}
+
+.benefit-item:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-description {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .promo-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .promo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .promo-hero {
+        padding: 2rem;
+    }
+
+    .promo-hero h1 {
+        font-size: 2rem;
+    }
+
+    .promo-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>Kemitraan</span>
+            </a>
+            <a href="promosi.html" class="nav-link active">
+                <span>Promosi</span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Hero Banner -->
+        <section class="promo-hero">
+            <h1>🔥 PROMO SPESIAL AKHIR TAHUN! 🔥</h1>
+            <p class="promo-subtitle">Jangan Lewatkan Penawaran Terbaik Kami!</p>
+            <div class="countdown-timer">
+                ⏰ Penawaran Terbatas! Buruan Pesan Sekarang!
+            </div>
+        </section>
+
+        <!-- Promo Cards -->
+        <section>
+            <h2 class="section-title">💰 Penawaran Spesial Bulan Ini</h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-badge">DISKON 40%</div>
+                    <img src="lele.png" alt="Promo Lele" class="promo-image">
+                    <div class="promo-content">
+                        <h3 class="promo-title">Paket Hemat Ikan Lele</h3>
+                        <p class="promo-description">
+                            Beli 10kg ikan lele berkualitas premium, GRATIS 2kg! Cocok untuk budidaya atau konsumsi keluarga. Stok terbatas!
+                        </p>
+                        <div class="price-section">
+                            <span class="old-price">Rp 250.000</span>
+                            <span class="new-price">Rp 150.000</span>
+                            <span class="discount-badge">HEMAT 40%</span>
+                        </div>
+                        <a href="https://wa.me/6281374237200?text=Halo%20saya%20mau%20pesan%20Paket%20Hemat%20Ikan%20Lele" target="_blank" class="promo-btn">🛒 Pesan Sekarang!</a>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge">BUNDLE DEAL</div>
+                    <img src="nila.png" alt="Promo Nila" class="promo-image">
+                    <div class="promo-content">
+                        <h3 class="promo-title">Paket Budidaya Nila Komplit</h3>
+                        <p class="promo-description">
+                            5kg Ikan Nila + 5kg Pakan Apung Premium! Paket lengkap untuk memulai budidaya Anda dengan hasil maksimal.
+                        </p>
+                        <div class="price-section">
+                            <span class="old-price">Rp 210.000</span>
+                            <span class="new-price">Rp 140.000</span>
+                            <span class="discount-badge">HEMAT 33%</span>
+                        </div>
+                        <a href="https://wa.me/6281374237200?text=Halo%20saya%20mau%20pesan%20Paket%20Budidaya%20Nila%20Komplit" target="_blank" class="promo-btn">🛒 Ambil Promo!</a>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge">SUPER DEAL</div>
+                    <img src="gurame.png" alt="Promo Gurame" class="promo-image">
+                    <div class="promo-content">
+                        <h3 class="promo-title">Promo Spesial Ikan Gurame</h3>
+                        <p class="promo-description">
+                            Beli 3kg Gurame Premium dapat DISKON langsung! Ikan gurame pilihan dengan ukuran seragam dan kualitas terjamin.
+                        </p>
+                        <div class="price-section">
+                            <span class="old-price">Rp 135.000</span>
+                            <span class="new-price">Rp 110.000</span>
+                            <span class="discount-badge">HEMAT 18%</span>
+                        </div>
+                        <a href="https://wa.me/6281374237200?text=Halo%20saya%20mau%20pesan%20Promo%20Spesial%20Ikan%20Gurame" target="_blank" class="promo-btn">🛒 Beli Sekarang!</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Online Store -->
+        <section class="store-section">
+            <h2 class="section-title">🛍️ Belanja Online di Marketplace Favorit</h2>
+            <p style="text-align: center; color: #666; font-size: 1.1rem; margin-bottom: 1rem;">
+                Dapatkan kemudahan berbelanja dan promo eksklusif di platform online kami!
+            </p>
+            <div class="store-grid">
+                <a href="https://shopee.co.id/pembesaranikanairtawar" target="_blank" class="store-card">
+                    <div class="store-icon">🛒</div>
+                    <div class="store-name">Shopee</div>
+                    <div class="store-description">Gratis Ongkir & Cashback!</div>
+                </a>
+                <a href="https://www.tokopedia.com/pembesaranikanairtawar" target="_blank" class="store-card">
+                    <div class="store-icon">🏪</div>
+                    <div class="store-name">Tokopedia</div>
+                    <div class="store-description">Cicilan 0% & Promo Spesial!</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Offline Promo -->
+        <section class="offline-promo">
+            <h2>🏪 Promo Khusus Kunjungan Langsung!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                Datang langsung ke toko kami dan nikmati berbagai keuntungan eksklusif!
+            </p>
+            <div class="offline-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎁</div>
+                    <div class="benefit-title">GRATIS Sample Pakan</div>
+                    <div class="benefit-description">Setiap pembelian minimal 5kg ikan</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💼</div>
+                    <div class="benefit-title">Konsultasi Gratis</div>
+                    <div class="benefit-description">Bersama ahli budidaya kami</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚚</div>
+                    <div class="benefit-title">Antar Gratis</div>
+                    <div class="benefit-description">Untuk pembelian di atas 20kg</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-title">Harga Lebih Murah</div>
+                    <div class="benefit-description">Dibanding harga online</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="map.html" class="promo-btn" style="max-width: 400px; margin: 0 auto; display: inline-block;">📍 Lihat Lokasi Toko Kami</a>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Promo Terbaik untuk Anda!
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                Hubungi Kami: WhatsApp 081374237200 | Email: ilhamramadhan110304@gmail.com
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.promo-card, .store-card, .benefit-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

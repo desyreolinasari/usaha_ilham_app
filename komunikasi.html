@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komunikasi - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    border-radius: 20px;
+    padding: 4rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Communication Cards */
+.comm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.comm-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.comm-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.comm-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.comm-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+.comm-title {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.comm-info {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.comm-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.comm-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+}
+
+/* Address Section */
+.address-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.address-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2.5rem;
+    color: white;
+    transition: all 0.3s;
+}
+
+.address-card:hover {
+    transform: scale(1.03);
+}
+
+.address-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.address-type {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.address-details {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+/* Map Section */
+.map-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.map-container {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 450px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .comm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        padding: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        flex-direction: column;
+    }
+
+    .comm-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+}
+    </style>
+</head>
+<body>
+    <button class="menu-toggle">☰</button>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link active">
+                <span>Komunikasi</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span> Dokumentasi </span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>  Pembayaran </span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>  Google Maps </span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>  Review Konsumen </span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>  Kemitraan  </span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">💬 Hubungi Kami</h1>
+            <p class="hero-subtitle">
+                Kami siap melayani Anda dengan sepenuh hati. Hubungi kami melalui berbagai saluran komunikasi yang tersedia untuk konsultasi, pemesanan, atau informasi lebih lanjut tentang produk kami.
+            </p>
+        </section>
+
+        <section>
+            <div class="comm-grid">
+                <div class="comm-card">
+                    <div class="comm-icon">💬</div>
+                    <h3 class="comm-title">WhatsApp Bisnis</h3>
+                    <div class="comm-info">
+                        <strong>+62 813-7423-7200</strong><br>
+                        Respon cepat untuk konsultasi dan pemesanan
+                    </div>
+                    <a href="https://wa.me/6281374237200?text=Halo,%20saya%20ingin%20bertanya%20tentang%20produk%20ikan" target="_blank" class="comm-btn">
+                        Chat WhatsApp
+                    </a>
+                </div>
+
+                <div class="comm-card">
+                    <div class="comm-icon">📧</div>
+                    <h3 class="comm-title">Email Bisnis</h3>
+                    <div class="comm-info">
+                        <strong>ilhamramadhan110304@gmail.com</strong><br>
+                        Untuk pertanyaan detail dan penawaran khusus
+                    </div>
+                    <a href="mailto:ilhamramadhan110304@gmail.com?subject=Pertanyaan%20Produk%20Ikan&body=Halo,%20saya%20ingin%20bertanya%20tentang..." class="comm-btn">
+                        Kirim Email
+                    </a>
+                </div>
+
+                <div class="comm-card">
+                    <div class="comm-icon">📱</div>
+                    <h3 class="comm-title">Nomor Telepon</h3>
+                    <div class="comm-info">
+                        <strong>0813-7423-7200</strong><br>
+                        Telepon langsung untuk pemesanan urgent
+                    </div>
+                    <a href="tel:+6281374237200" class="comm-btn">
+                        Telepon Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="address-section">
+            <h2 class="section-title">
+                <span>📍</span>
+                Alamat Kami
+            </h2>
+            <div class="address-grid">
+                <div class="address-card">
+                    <div class="address-icon">🏢</div>
+                    <div class="address-type">Alamat Offline</div>
+                    <div class="address-details">
+                        Jl. Budidaya Ikan No. 123<br>
+                        Pekanbaru, Riau 28282<br>
+                        Indonesia<br><br>
+                        <strong>Jam Operasional:</strong><br>
+                        Senin - Sabtu: 08.00 - 17.00 WIB<br>
+                        Minggu: 08.00 - 12.00 WIB
+                    </div>
+                </div>
+
+                <div class="address-card">
+                    <div class="address-icon">🌐</div>
+                    <div class="address-type">Alamat Online</div>
+                    <div class="address-details">
+                        <strong>Website:</strong><br>
+                        www.pembesaranikan-pekanbaru.com<br><br>
+                        <strong>Media Sosial:</strong><br>
+                        Instagram: @pembesaran_ikan<br>
+                        Facebook: Pembesaran Ikan Air Tawar<br>
+                        TikTok: @pembesaran_ikan<br><br>
+                        <strong>Marketplace:</strong><br>
+                        Tokopedia | Shopee | Bukalapak
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <h2 class="section-title">
+                <span>🗺️</span>
+                Lokasi Kami di Peta
+            </h2>
+            <div class="map-container">
+                <iframe 
+                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.2979!2d100.3537!3d-0.9537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNTcnMTMuMyJTIDEwMMKwMjEnMTMuMyJF!5e0!3m2!1sid!2sid!4v1234567890" 
+                        width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kualitas Terbaik, Kepercayaan Utama
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside
+        mainContent.addEventListener('click', (e) => {
+            if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Close sidebar when clicking nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.comm-card, .address-card').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

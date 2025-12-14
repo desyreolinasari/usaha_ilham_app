@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengiriman - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-icon {
+    font-size: 3rem;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Section Container */
+.section-container {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 2rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #f0f0f0;
+}
+
+.section-icon {
+    font-size: 2rem;
+}
+
+/* COD Info */
+.cod-highlight {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+}
+
+.cod-highlight h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.cod-highlight p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Kurir Grid */
+.kurir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.kurir-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.3);
+}
+
+.kurir-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(102,126,234,0.5);
+}
+
+.kurir-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.kurir-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.kurir-desc {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Proses Pengiriman Timeline */
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+    margin: 2rem 0;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-number {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(30,60,114,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-item:not(:last-child) .timeline-number::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 80px;
+    background: linear-gradient(180deg, #2a5298, #c3cfe2);
+}
+
+.timeline-content {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.timeline-title {
+    font-size: 1.3rem;
+    color: #1e3c72;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.timeline-desc {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* E-commerce Platform */
+.ecommerce-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.ecommerce-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.ecommerce-card:hover {
+    transform: translateY(-10px);
+    border-color: #1e3c72;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.ecommerce-logo {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.ecommerce-name {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.ecommerce-link {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.ecommerce-link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(30,60,114,0.3);
+}
+
+/* Info Box */
+.info-box {
+    background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 8px 25px rgba(254,202,87,0.3);
+}
+
+.info-box h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.info-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.info-box li {
+    padding: 0.8rem 0;
+    color: #333;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.info-box li::before {
+    content: '✓';
+    color: #1e3c72;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        flex-direction: column;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .timeline-item:not(:last-child) .timeline-number::after {
+        display: none;
+    }
+
+    .ecommerce-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-container {
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .kurir-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>Kemitraan</span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>Promosi</span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>Policy Business</span>
+            </a>
+            <a href="pengiriman.html" class="nav-link active">
+                <span>Pengiriman</span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">
+                <span class="hero-icon">🚚</span>
+                Informasi Pengiriman
+            </h1>
+            <p class="hero-description">
+                Kami berkomitmen memberikan layanan pengiriman terbaik untuk memastikan produk sampai dengan aman dan tepat waktu
+            </p>
+        </section>
+
+        <!-- COD Section -->
+        <div class="section-container">
+            <div class="cod-highlight">
+                <h3>
+                    <span>💰</span>
+                    Tersedia COD (Cash on Delivery)
+                </h3>
+                <p>
+                    Bayar di tempat saat produk tiba! Layanan COD tersedia untuk wilayah Pekanbaru dan sekitarnya. 
+                    Pastikan alamat pengiriman Anda berada dalam jangkauan layanan COD kami.
+                </p>
+            </div>
+        </div>
+
+        <!-- Layanan Kurir -->
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="section-icon">📦</span>
+                Layanan Kurir Resmi
+            </h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem; line-height: 1.8;">
+                Kami bekerja sama dengan berbagai kurir terpercaya untuk memastikan pengiriman aman dan cepat ke seluruh Indonesia
+            </p>
+            <div class="kurir-grid">
+                <div class="kurir-card">
+                    <div class="kurir-icon">🟢</div>
+                    <div class="kurir-name">JNE</div>
+                    <div class="kurir-desc">Reguler & Express<br>Ke Seluruh Indonesia</div>
+                </div>
+                <div class="kurir-card">
+                    <div class="kurir-icon">🔴</div>
+                    <div class="kurir-name">J&T Express</div>
+                    <div class="kurir-desc">Pengiriman Cepat<br>Harga Terjangkau</div>
+                </div>
+                <div class="kurir-card">
+                    <div class="kurir-icon">🟡</div>
+                    <div class="kurir-name">SiCepat</div>
+                    <div class="kurir-desc">Same Day & Next Day<br>Service Available</div>
+                </div>
+                <div class="kurir-card">
+                    <div class="kurir-icon">🟠</div>
+                    <div class="kurir-name">AnterAja</div>
+                    <div class="kurir-desc">Pengiriman Lokal<br>& Nasional</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alur Proses Pengiriman -->
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                Alur Proses Pengiriman
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">🛒 Pemesanan</div>
+                        <div class="timeline-desc">
+                            Pelanggan melakukan pemesanan melalui WhatsApp, e-commerce, atau langsung di tempat. Konfirmasi pesanan dan detail pengiriman akan segera diproses.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">✅ Verifikasi Pesanan</div>
+                        <div class="timeline-desc">
+                            Tim kami memverifikasi pesanan, ketersediaan stok, dan alamat pengiriman. Anda akan menerima konfirmasi melalui WhatsApp atau platform yang digunakan.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">📦 Pengemasan</div>
+                        <div class="timeline-desc">
+                            Produk dikemas dengan standar kualitas tinggi menggunakan kemasan khusus untuk ikan hidup dan pakan. Kami pastikan produk dalam kondisi prima saat dikirim.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">🚚 Pengiriman</div>
+                        <div class="timeline-desc">
+                            Paket dikirim melalui kurir pilihan Anda. Nomor resi akan dikirimkan untuk tracking pengiriman secara real-time.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">📍 Pelacakan</div>
+                        <div class="timeline-desc">
+                            Lacak paket Anda menggunakan nomor resi yang diberikan. Kami juga akan memberikan update status pengiriman secara berkala.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">6</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">🎉 Paket Diterima</div>
+                        <div class="timeline-desc">
+                            Paket sampai di alamat tujuan. Untuk COD, pembayaran dilakukan saat menerima paket. Jangan lupa cek kondisi produk sebelum menerima!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>
+                    <span>💡</span>
+                    Tips Penting
+                </h3>
+                <ul>
+                    <li>Pastikan alamat lengkap dan nomor telepon aktif</li>
+                    <li>Cek kondisi paket sebelum menerima dari kurir</li>
+                    <li>Untuk ikan hidup, segera pindahkan ke media air yang sesuai</li>
+                    <li>Simpan pakan di tempat kering dan tertutup rapat</li>
+                    <li>Hubungi kami jika ada kendala dalam pengiriman</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Platform E-commerce -->
+        <div class="section-container">
+            <h2 class="section-title">
+                <span class="section-icon">🛍️</span>
+                Belanja di Platform E-commerce
+            </h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem; line-height: 1.8;">
+                Temukan produk kami di platform e-commerce terpercaya Indonesia dengan berbagai promo menarik
+            </p>
+            <div class="ecommerce-grid">
+                <div class="ecommerce-card">
+                    <div class="ecommerce-logo">🛒</div>
+                    <div class="ecommerce-name">Tokopedia</div>
+                    <p style="color: #666; margin-bottom: 1rem;">Belanja mudah dengan berbagai metode pembayaran</p>
+                    <a href="https://www.tokopedia.com/pembesaranikanairtawar" target="_blank" class="ecommerce-link">
+                        Kunjungi Toko
+                    </a>
+                </div>
+
+                <div class="ecommerce-card">
+                    <div class="ecommerce-logo">🛍️</div>
+                    <div class="ecommerce-name">Shopee</div>
+                    <p style="color: #666; margin-bottom: 1rem;">Gratis ongkir dan cashback menarik setiap hari</p>
+                    <a href="https://shopee.co.id/pembesaranikanairtawar" target="_blank" class="ecommerce-link">
+                        Kunjungi Toko
+                    </a>
+                </div>
+
+                <div class="ecommerce-card">
+                    <div class="ecommerce-logo">🏪</div>
+                    <div class="ecommerce-name">Lazada</div>
+                    <p style="color: #666; margin-bottom: 1rem;">Promo besar-besaran dan cicilan 0%</p>
+                    <a href="https://www.lazada.co.id/shop/ikan-air-tawar-pdg" target="_blank" class="ecommerce-link">
+                        Kunjungi Toko
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Pengiriman Aman & Terpercaya
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .kurir-card, .ecommerce-card').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

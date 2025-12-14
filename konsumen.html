@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Konsumen - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-icon {
+    font-size: 3rem;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Review Grid */
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.review-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.review-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.review-image:hover {
+    transform: scale(1.02);
+}
+
+.review-info {
+    padding: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.review-icon {
+    font-size: 2.5rem;
+}
+
+.review-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.review-details {
+    background: rgba(255,255,255,0.15);
+    padding: 1.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.review-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.review-item:last-child {
+    margin-bottom: 0;
+}
+
+.review-item-icon {
+    font-size: 1.3rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: #feca57;
+    color: #1e3c72;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+/* Stats Section */
+.stats-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.modal-close:hover {
+    color: #feca57;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: 2rem;
+        flex-direction: column;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsmen.html" class="nav-link active">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>  Kemitraan  </span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">
+                <span class="hero-icon">⭐</span>
+                Review Konsumen Kami
+            </h1>
+            <p class="hero-subtitle">
+                Kepercayaan pelanggan adalah prioritas kami. Berikut adalah testimoni nyata dari konsumen yang telah merasakan kualitas produk kami.
+            </p>
+        </section>
+
+        <section class="stats-section">
+            <h2 style="color: white; text-align: center; font-size: 2rem; margin-bottom: 1rem;">Pencapaian Kami</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Pelanggan Puas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Rating Kepuasan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Produk Berkualitas</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="review-grid">
+            <div class="review-card">
+                <img src="konsumen.png" alt="Review Konsumen 1" class="review-image" onclick="openModal('konsumen1.png')">
+                <div class="review-info">
+                    <div class="review-header">
+                        <span class="review-icon">👤</span>
+                        <h3 class="review-name">Pak Ronal</h3>
+                    </div>
+                    <div class="review-details">
+                        <div class="review-item">
+                            <span class="review-item-icon">📞</span>
+                            <span>Nomor: 081324745532</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item-icon">🐟</span>
+                            <span>Pembelian: Ikan Air Tawar</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item-icon">✅</span>
+                            <span>Status: Pembelian Terverifikasi</span>
+                        </div>
+                    </div>
+                    <span class="badge">✓ Pelanggan Terverifikasi</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <img src="konsumen1.jpg" alt="Review Konsumen 2" class="review-image" onclick="openModal('konsumen2.png')">
+                <div class="review-info">
+                    <div class="review-header">
+                        <span class="review-icon">👤</span>
+                        <h3 class="review-name">Pak Arya</h3>
+                    </div>
+                    <div class="review-details">
+                        <div class="review-item">
+                            <span class="review-item-icon">📞</span>
+                            <span>Nomor: 081376554312</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item-icon">🐟</span>
+                            <span>Pembelian: Ikan Air Tawar</span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-item-icon">✅</span>
+                            <span>Status: Pembelian Terverifikasi</span>
+                        </div>
+                    </div>
+                    <span class="badge">✓ Pelanggan Terverifikasi</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="hero-section">
+            <h2 style="color: #1e3c72; font-size: 2rem; margin-bottom: 1rem;">💬 Apa Kata Mereka?</h2>
+            <p style="font-size: 1.1rem; color: #666; line-height: 1.8;">
+                "Kualitas ikan sangat baik, segar dan sehat. Pelayanan ramah dan pengiriman cepat. Sangat puas dengan pembelian ini!"
+            </p>
+            <p style="font-size: 1.1rem; color: #666; margin-top: 1rem;">
+                Klik pada gambar review untuk melihat detail lengkap bukti pembelian.
+            </p>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kepercayaan Pelanggan Adalah Aset Kami
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <!-- Modal for Image Preview -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img id="modalImage" class="modal-image" src="" alt="Review Detail">
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.classList.add('active');
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.review-card, .stat-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

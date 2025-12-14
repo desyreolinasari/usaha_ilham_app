@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linktree - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    border-radius: 20px;
+    padding: 4rem 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Linktree Section */
+.linktree-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.section-icon {
+    font-size: 2.5rem;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* Link Categories */
+.link-category {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.category-title {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.category-subtitle {
+    color: #999;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.link-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.link-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.8rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-radius: 15px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.link-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.link-item:hover::before {
+    left: 100%;
+}
+
+.link-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border-color: #2a5298;
+}
+
+.link-icon {
+    font-size: 3rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+.link-content {
+    flex: 1;
+}
+
+.link-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e3c72;
+    margin-bottom: 0.3rem;
+}
+
+.link-description {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.link-arrow {
+    font-size: 1.5rem;
+    color: #2a5298;
+    transition: transform 0.3s;
+}
+
+.link-item:hover .link-arrow {
+    transform: translateX(5px);
+}
+
+/* Owner Highlight */
+.owner-category .link-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.owner-category .link-title {
+    color: white;
+}
+
+.owner-category .link-description {
+    color: rgba(255,255,255,0.9);
+}
+
+.owner-category .link-arrow {
+    color: white;
+}
+
+/* Business Highlight */
+.business-category .link-item {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+}
+
+.business-category .link-title {
+    color: white;
+}
+
+.business-category .link-description {
+    color: rgba(255,255,255,0.9);
+}
+
+.business-category .link-arrow {
+    color: white;
+}
+
+/* Social Media Section */
+.social-section {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.social-title {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    border-radius: 15px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.social-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #2a5298;
+}
+
+.social-icon {
+    font-size: 2.5rem;
+}
+
+.social-name {
+    font-weight: 600;
+    color: #1e3c72;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        flex-direction: column;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        padding: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .link-category {
+        padding: 1.5rem;
+    }
+
+    .link-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .link-icon {
+        font-size: 2.5rem;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link active">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span> Dokumentasi </span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>  Pembayaran </span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>  Google Maps </span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>  Review Konsumen </span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>  Kemitraan  </span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">🔗 Linktree Kami</h1>
+            <p class="hero-subtitle">Temukan semua link penting kami di satu tempat</p>
+        </section>
+
+        <div class="linktree-section">
+            <!-- Owner Linktree -->
+            <div class="link-category owner-category">
+                <h2 class="category-title">
+                    <span>👨‍💼</span>
+                    Link Owner
+                </h2>
+                <p class="category-subtitle">Hubungi Owner Langsung</p>
+                <div class="link-grid">
+                    <a href="https://linktr.ee/ilhamR_01" target="_blank" class="link-item">
+                        <div class="link-icon">🔗</div>
+                        <div class="link-content">
+                            <div class="link-title">Linktree Owner - Ilham Ramadhan</div>
+                            <div class="link-description">Semua link personal owner dalam satu halaman</div>
+                        </div>
+                        <div class="link-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Business Linktree -->
+            <div class="link-category business-category">
+                <h2 class="category-title">
+                    <span>🏢</span>
+                    Link Usaha
+                </h2>
+                <p class="category-subtitle">Media Sosial Usaha Kami</p>
+                <div class="link-grid">
+                    <a href="https://linktr.ee/pembesaran_ikanairtawar" target="_blank" class="link-item">
+                        <div class="link-icon">🐟</div>
+                        <div class="link-content">
+                            <div class="link-title">@P_ikanairtawar</div>
+                            <div class="link-description">Instagram, Facebook, TikTok & Media Sosial Lainnya</div>
+                        </div>
+                        <div class="link-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Contact -->
+            <div class="link-category">
+                <h2 class="category-title">
+                    <span>📞</span>
+                    Kontak Cepat
+                </h2>
+                <p class="category-subtitle">Hubungi Kami Langsung</p>
+                <div class="link-grid">
+                    <a href="https://wa.me/6281374237200" target="_blank" class="link-item">
+                        <div class="link-icon">💬</div>
+                        <div class="link-content">
+                            <div class="link-title">WhatsApp Business</div>
+                            <div class="link-description">Chat langsung untuk pemesanan dan konsultasi</div>
+                        </div>
+                        <div class="link-arrow">→</div>
+                    </a>
+
+                    <a href="mailto:ilhamramadhan110304@gmail.com" class="link-item">
+                        <div class="link-icon">📧</div>
+                        <div class="link-content">
+                            <div class="link-title">Email</div>
+                            <div class="link-description">ilhamramadhan110304@gmail.com</div>
+                        </div>
+                        <div class="link-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <section class="social-section">
+            <h2 class="social-title">Media Sosial Kami</h2>
+            <div class="social-grid">
+                <a href="https://instagram.com/p_ikanairtawar" target="_blank" class="social-item">
+                    <div class="social-icon">📸</div>
+                    <div class="social-name">Instagram</div>
+                </a>
+                <a href="https://facebook.com/pikanairtawar" target="_blank" class="social-item">
+                    <div class="social-icon">📘</div>
+                    <div class="social-name">Facebook</div>
+                </a>
+                <a href="https://tiktok.com/@p_ikanairtawar" target="_blank" class="social-item">
+                    <div class="social-icon">🎵</div>
+                    <div class="social-name">TikTok</div>
+                </a>
+                <a href="https://wa.me/6281374237200" target="_blank" class="social-item">
+                    <div class="social-icon">💬</div>
+                    <div class="social-name">WhatsApp</div>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kualitas Terbaik, Kepercayaan Utama
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.link-category, .social-section').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemitraan - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 4rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '🤝';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+/* Partnership Info Section */
+.partnership-info {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border-radius: 2px;
+}
+
+.info-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Partner Cards */
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.partner-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    border: 3px solid transparent;
+}
+
+.partner-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    border-color: #1e3c72;
+}
+
+.partner-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+}
+
+.partner-title {
+    font-size: 1.8rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.partner-description {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Document Section */
+.document-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(102,126,234,0.3);
+    color: white;
+}
+
+.document-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.document-icon {
+    font-size: 6rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.document-info h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.document-info p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: center;
+    opacity: 0.95;
+}
+
+.document-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 3rem;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+}
+
+.document-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255,255,255,0.3);
+}
+
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefit-item {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.benefit-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.benefit-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-title {
+    font-size: 1.3rem;
+    color: #1e3c72;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.benefit-text {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 4rem 3rem;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    margin-bottom: 3rem;
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cta-section p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 2.5rem;
+    background: white;
+    color: #1e3c72;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255,255,255,0.3);
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .partner-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section {
+        padding: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>Google Maps</span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>Review Konsumen</span>
+            </a>
+            <a href="kemitraan.html" class="nav-link active">
+                <span>Kemitraan</span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-icon">🤝</div>
+                <h1 class="hero-title">Program Kemitraan</h1>
+                <p class="hero-subtitle">Bersama Membangun Industri Perikanan yang Berkelanjutan</p>
+            </div>
+        </section>
+
+        <section class="partnership-info">
+            <h2 class="section-title">Tentang Kemitraan Kami</h2>
+            <p class="info-text">
+                Kami bangga menjalin kemitraan strategis dengan Dinas Perikanan dalam upaya mengembangkan sektor perikanan air tawar yang berkelanjutan dan menguntungkan. Kemitraan ini bertujuan untuk meningkatkan kualitas produksi, memberikan pendampingan teknis, serta membuka peluang usaha bagi para pembudidaya ikan.
+            </p>
+
+            <div class="partner-grid">
+                <div class="partner-card">
+                    <div class="partner-icon">🏛️</div>
+                    <h3 class="partner-title">Dinas Perikanan</h3>
+                    <p class="partner-description">
+                        Partner resmi kami dalam pengembangan budidaya perikanan, memberikan dukungan regulasi, pelatihan, dan sertifikasi standar mutu.
+                    </p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-icon">🎯</div>
+                    <h3 class="partner-title">Tujuan Kemitraan</h3>
+                    <p class="partner-description">
+                        Meningkatkan produktivitas pembudidaya, menjamin kualitas produk, dan membuka akses pasar yang lebih luas.
+                    </p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-icon">📈</div>
+                    <h3 class="partner-title">Dampak Positif</h3>
+                    <p class="partner-description">
+                        Peningkatan pendapatan pembudidaya, stabilitas harga pasar, dan pengembangan ekonomi lokal yang berkelanjutan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="document-section">
+            <div class="document-container">
+                <div class="document-icon">📄</div>
+                <div class="document-info">
+                    <h3>Dokumen Kemitraan Resmi</h3>
+                    <p>
+                        Lihat dokumen resmi kemitraan kami dengan Dinas Perikanan yang menjelaskan detail program, hak dan kewajiban, serta manfaat yang dapat Anda peroleh sebagai mitra kami.
+                    </p>
+                    <a href="https://drive.google.com/file/d/18LmnTyb9Ip8IgFczvmXDdUh1HlllHiu6/view?usp=sharing" target="_blank" class="document-btn">
+                        <span>📥</span>
+                        <span>Lihat Dokumen Kemitraan</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits-section">
+            <h2 class="section-title">Keuntungan Bergabung</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎓</div>
+                    <h3 class="benefit-title">Pelatihan Gratis</h3>
+                    <p class="benefit-text">Pelatihan teknis budidaya ikan dari ahli bersertifikat</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">💼</div>
+                    <h3 class="benefit-title">Dukungan Modal</h3>
+                    <p class="benefit-text">Akses kemudahan pembiayaan dan bantuan modal usaha</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🌾</div>
+                    <h3 class="benefit-title">Pasokan Terjamin</h3>
+                    <p class="benefit-text">Jaminan pasokan bibit dan pakan berkualitas tinggi</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🏆</div>
+                    <h3 class="benefit-title">Sertifikasi</h3>
+                    <p class="benefit-text">Sertifikat standar mutu dari Dinas Perikanan</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤝</div>
+                    <h3 class="benefit-title">Pendampingan</h3>
+                    <p class="benefit-text">Konsultasi dan monitoring berkala dari tim ahli</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🛒</div>
+                    <h3 class="benefit-title">Akses Pasar</h3>
+                    <p class="benefit-text">Jaminan penjualan hasil panen dengan harga kompetitif</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Tertarik Menjadi Mitra Kami?</h2>
+            <p>Bergabunglah dengan program kemitraan kami dan raih kesuksesan dalam bisnis budidaya ikan air tawar!</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/6281374237200?text=Halo,%20saya%20tertarik%20dengan%20program%20kemitraan%20pembesaran%20ikan" target="_blank" class="cta-btn">
+                    <span>💬</span>
+                    <span>Hubungi Via WhatsApp</span>
+                </a>
+                <a href="mailto:ilhamramadhan110304@gmail.com?subject=Informasi%20Program%20Kemitraan" class="cta-btn">
+                    <span>📧</span>
+                    <span>Kirim Email</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kemitraan dengan Dinas Perikanan
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.partner-card, .benefit-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

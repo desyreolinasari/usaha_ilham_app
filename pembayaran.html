@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metode Pembayaran - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border-radius: 2px;
+}
+
+.section-icon {
+    font-size: 2.5rem;
+}
+
+/* Payment Section */
+.payment-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.payment-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    transition: all 0.4s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+}
+
+.payment-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.payment-card h3 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.payment-details {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.payment-details p {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.payment-details strong {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.qris-image {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Bank Cards */
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.bank-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border: 3px solid #1e3c72;
+    transition: all 0.3s;
+}
+
+.bank-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.bank-card.syariah {
+    border-color: #27ae60;
+}
+
+.bank-card.konvensional {
+    border-color: #e74c3c;
+}
+
+.bank-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+.bank-logo {
+    font-size: 2.5rem;
+}
+
+.bank-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+.bank-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 0.3rem;
+}
+
+.bank-badge.syariah {
+    background: #27ae60;
+    color: white;
+}
+
+.bank-badge.konvensional {
+    background: #e74c3c;
+    color: white;
+}
+
+.bank-info {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+.bank-info p {
+    margin-bottom: 0.8rem;
+}
+
+.account-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1e3c72;
+    letter-spacing: 1px;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* E-Wallet Section */
+.ewallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.ewallet-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    color: white;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+.ewallet-card:hover {
+    transform: scale(1.05);
+}
+
+.ewallet-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.ewallet-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.ewallet-number {
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.8rem;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+/* COD Section */
+.cod-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    color: white;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.cod-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.cod-info h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.cod-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.cod-icon {
+    font-size: 2rem;
+    margin-top: 0.2rem;
+}
+
+.map-container {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    height: 350px;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+/* Info Box */
+.info-box {
+    background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+    box-shadow: 0 5px 20px rgba(254, 202, 87, 0.3);
+}
+
+.info-box h4 {
+    font-size: 1.5rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+}
+
+.info-box p {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .cod-content {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        flex-direction: column;
+    }
+
+    .bank-grid, .ewallet-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span>Dokumentasi</span>
+            </a>
+            <a href="pembayaran.html" class="nav-link active">
+                <span>Pembayaran</span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>  Google Maps </span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>  Review Konsumen </span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>  Kemitraan  </span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">💳 Metode Pembayaran</h1>
+            <p class="hero-description">
+                Kami menyediakan berbagai metode pembayaran yang mudah dan aman untuk kenyamanan transaksi Anda
+            </p>
+        </section>
+
+        <!-- Transfer Bank -->
+        <section class="payment-section">
+            <h2 class="section-title">
+                <span class="section-icon">🏦</span>
+                Transfer Bank
+            </h2>
+            
+            <div class="bank-grid">
+                <div class="bank-card syariah">
+                    <div class="bank-header">
+                        <div class="bank-logo">🏦</div>
+                        <div>
+                            <div class="bank-name">Bank Syariah Indonesia</div>
+                            <span class="bank-badge syariah">SYARIAH - PRIORITAS</span>
+                        </div>
+                    </div>
+                    <div class="bank-info">
+                        <div class="account-number">7295901041</div>
+                        <p><strong>Atas Nama:</strong><br>Ilham Ramadhan</p>
+                    </div>
+                </div>
+
+                <div class="bank-card konvensional">
+                    <div class="bank-header">
+                        <div class="bank-logo">🏦</div>
+                        <div>
+                            <div class="bank-name">Bank Konvensional</div>
+                            <span class="bank-badge konvensional">KONVENSIONAL</span>
+                        </div>
+                    </div>
+                    <div class="bank-info">
+                        <div class="account-number">1234567890</div>
+                        <p><strong>Atas Nama:</strong><br>Ilham Ramadhan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>📝 Catatan Penting</h4>
+                <p>Setelah melakukan transfer, mohon konfirmasi pembayaran Anda melalui WhatsApp dengan melampirkan bukti transfer.</p>
+            </div>
+        </section>
+
+        <!-- E-Wallet & E-Money -->
+        <section class="payment-section">
+            <h2 class="section-title">
+                <span class="section-icon">📱</span>
+                E-Wallet & E-Money
+            </h2>
+            
+            <div class="ewallet-grid">
+                <div class="ewallet-card">
+                    <div class="ewallet-icon">💰</div>
+                    <div class="ewallet-name">DANA</div>
+                    <div class="ewallet-number">081365449985</div>
+                </div>
+
+                <div class="ewallet-card">
+                    <div class="ewallet-icon">🚗</div>
+                    <div class="ewallet-name">GoPay</div>
+                    <div class="ewallet-number">081365449985</div>
+                </div>
+
+                <div class="ewallet-card">
+                    <div class="ewallet-icon">🛵</div>
+                    <div class="ewallet-name">ShopeePay</div>
+                    <div class="ewallet-number">081365449985</div>
+                </div>
+
+        </section>
+
+        <!-- QRIS -->
+        <section class="payment-section">
+            <h2 class="section-title">
+                <span class="section-icon">📲</span>
+                QRIS Usaha
+            </h2>
+            
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-icon">📲</div>
+                    <h3>Scan QRIS</h3>
+                    <div class="payment-details">
+                        <img src="qris.jpeg" alt="QRIS Payment" class="qris-image">
+                        <p style="margin-top: 10px;"><strong>Scan & Pay</strong></p>
+                        <p>Tersedia untuk semua e-wallet:</p>
+                        <p>DANA, GoPay, OVO, ShopeePay, LinkAja, dll</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>✅ Keuntungan QRIS</h4>
+                <p>Transaksi cepat, aman, dan bisa menggunakan semua aplikasi e-wallet yang Anda miliki!</p>
+            </div>
+        </section>
+
+        <!-- COD (Cash on Delivery) -->
+        <section class="cod-section">
+            <h2 class="section-title">
+                <span class="section-icon">💵</span>
+                Pembayaran Tunai (Cash)
+            </h2>
+            
+            <div class="cod-content">
+                <div class="cod-info">
+                    <h3>💵 Bayar Langsung di Lokasi</h3>
+                    <div class="cod-item">
+                        <span class="cod-icon">🏠</span>
+                        <div>
+                            <strong>Alamat:</strong><br>
+                            Jl. Budidaya Ikan No. 123<br>
+                            Pekanbaru, Riau 28282<br>
+                            Indonesia
+                        </div>
+                    </div>
+                    <div class="cod-item">
+                        <span class="cod-icon">⏰</span>
+                        <div>
+                            <strong>Jam Operasional:</strong><br>
+                            Senin - Sabtu: 08.00 - 17.00 WIB<br>
+                            Minggu: 08.00 - 12.00 WIB
+                        </div>
+                    </div>
+                    <div class="cod-item">
+                        <span class="cod-icon">📍</span>
+                        <div>
+                            <strong>Area Layanan COD:</strong><br>
+                            Pekanbaru dan sekitarnya
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.2979!2d100.3537!3d-0.9537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNTcnMTMuMyJTIDEwMMKwMjEnMTMuMyJF!5e0!3m2!1sid!2sid!4v1234567890" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; border-radius: 15px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Konfirmasi Pembayaran -->
+        <section class="payment-section">
+            <h2 class="section-title">
+                <span class="section-icon">💬</span>
+                Konfirmasi Pembayaran
+            </h2>
+            
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-icon">📧</div>
+                    <h3>Email</h3>
+                    <div class="payment-details">
+                        <p><strong>ilhamramadhan110304@gmail.com</strong></p>
+                        <p>Kirim bukti pembayaran Anda via email</p>
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <div class="payment-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <div class="payment-details">
+                        <p><strong>081365449985</strong></p>
+                        <p>Chat langsung untuk konfirmasi cepat</p>
+                        <a href="https://wa.me/6281365449985?text=Halo,%20saya%20ingin%20konfirmasi%20pembayaran" 
+                           target="_blank" 
+                           style="display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem; background: white; color: #1e3c72; text-decoration: none; border-radius: 25px; font-weight: bold;">
+                           Konfirmasi Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kualitas Terbaik, Kepercayaan Utama
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                NIB: 1234567890123456 | Email: ilhamramadhan110304@gmail.com | WhatsApp: 081374237200
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.payment-card, .bank-card, .ewallet-card').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

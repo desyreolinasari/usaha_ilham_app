@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price List - Pembesaran Ikan Air Tawar</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+    padding: 2rem 0;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo-section {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 3rem;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.price-header {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.business-name {
+    font-size: 3rem;
+    color: #1e3c72;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.business-address {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.business-motto {
+    font-size: 1.3rem;
+    color: #2a5298;
+    font-style: italic;
+    margin-top: 1.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, rgba(30,60,114,0.1), rgba(42,82,152,0.1));
+    border-radius: 15px;
+    display: inline-block;
+}
+
+/* Price List Section */
+.price-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    border-radius: 2px;
+}
+
+.section-icon {
+    font-size: 2.5rem;
+}
+
+/* Price Grid */
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.price-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.price-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border-color: #1e3c72;
+}
+
+.price-card-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.price-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.price-card:hover .price-card-image img {
+    transform: scale(1.1);
+}
+
+.price-card-content {
+    padding: 1.5rem;
+}
+
+.price-item-name {
+    font-size: 1.5rem;
+    color: #1e3c72;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.price-item-desc {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.price-amount {
+    font-size: 2rem;
+    color: #ff6b6b;
+    font-weight: 800;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.price-unit {
+    font-size: 1rem;
+    color: #999;
+    font-weight: 500;
+}
+
+.price-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+    color: #1e3c72;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+/* Contact Section */
+.contact-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.contact-title {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.contact-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 2rem;
+    background: white;
+    color: #1e3c72;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.contact-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+}
+
+/* Footer */
+footer {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    margin-top: 3rem;
+}
+
+/* Print Styles */
+@media print {
+    .sidebar, .contact-buttons, footer {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .price-card {
+        break-inside: avoid;
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1001;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 5rem 2rem 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .business-name {
+        font-size: 2rem;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .price-header {
+        padding: 2rem;
+    }
+
+    .business-name {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        flex-direction: column;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+    }
+
+    .contact-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon">🐟</div>
+            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">
+                <span>Beranda</span>
+            </a>
+            <a href="profil.html" class="nav-link">
+                <span>Profil Kami</span>
+            </a>
+            <a href="media.html" class="nav-link">
+                <span>Media Sosial</span>
+            </a>
+            <a href="linktree.html" class="nav-link">
+                <span>Linktree</span>
+            </a>
+            <a href="komunikasi.html" class="nav-link">
+                <span>Kontak Bisnis</span>
+            </a>
+            <a href="price.html" class="nav-link active">
+                <span>Price List</span>
+            </a>
+            <a href="dokumentasi.html" class="nav-link">
+                <span> Dokumentasi </span>
+            </a>
+            <a href="pembayaran.html" class="nav-link">
+                <span>  Pembayaran </span>
+            </a>
+            <a href="map.html" class="nav-link">
+                <span>  Google Maps </span>
+            </a>
+            <a href="konsumen.html" class="nav-link">
+                <span>  Review Konsumen </span>
+            </a>
+            <a href="kemitraan.html" class="nav-link">
+                <span>  Kemitraan  </span>
+            </a>
+            <a href="promosi.html" class="nav-link">
+                <span>  Promosi  </span>
+            </a>
+            <a href="polisi.html" class="nav-link">
+                <span>  Policy Business  </span>
+            </a>
+             <a href="pengiriman.html" class="nav-link">
+                <span>  Pengiriman </span>
+            </a>
+            <a href="pengaduan.html" class="nav-link">
+                <span>  Pengaduan </span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="price-header">
+            <h1 class="business-name">🐟 Pembesaran Ikan Air Tawar</h1>
+            <p class="business-address">
+                📍 Jl. Budidaya Ikan No. 123, Pekanbaru, Riau 28282, Indonesia
+            </p>
+            <div class="business-motto">
+                "Kualitas Terbaik, Kepercayaan Utama, Hasil Maksimal"
+            </div>
+        </section>
+
+        <!-- Price List Ikan Air Tawar -->
+        <section class="price-section">
+            <h2 class="section-title">
+                <span class="section-icon">🐠</span>
+                Daftar Harga Ikan Air Tawar
+            </h2>
+            <div class="price-grid">
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="lele.png" alt="Ikan Lele">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">BEST SELLER</span>
+                        <h3 class="price-item-name">Ikan Lele</h3>
+                        <p class="price-item-desc">Pertumbuhan cepat, tahan penyakit</p>
+                        <div class="price-amount">
+                            Rp 25.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="nila.png" alt="Ikan Nila">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">POPULER</span>
+                        <h3 class="price-item-name">Ikan Nila</h3>
+                        <p class="price-item-desc">Daging tebal, rasa gurih</p>
+                        <div class="price-amount">
+                            Rp 30.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="gurame.png" alt="Ikan Gurame">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">PREMIUM</span>
+                        <h3 class="price-item-name">Ikan Gurame</h3>
+                        <p class="price-item-desc">Permintaan tinggi, harga menguntungkan</p>
+                        <div class="price-amount">
+                            Rp 45.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="patin.png" alt="Ikan Patin">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">UNGGULAN</span>
+                        <h3 class="price-item-name">Ikan Patin</h3>
+                        <p class="price-item-desc">Sehat, pertumbuhan optimal</p>
+                        <div class="price-amount">
+                            Rp 28.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="mas.png" alt="Ikan Mas">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">KUALITAS SUPER</span>
+                        <h3 class="price-item-name">Ikan Mas</h3>
+                        <p class="price-item-desc">Berkualitas unggul, permintaan stabil</p>
+                        <div class="price-amount">
+                            Rp 35.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="bawal.png" alt="Ikan Bawal">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">LEZAT</span>
+                        <h3 class="price-item-name">Ikan Bawal</h3>
+                        <p class="price-item-desc">Daging lembut, sangat diminati</p>
+                        <div class="price-amount">
+                            Rp 40.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Price List Pakan -->
+        <section class="price-section">
+            <h2 class="section-title">
+                <span class="section-icon">🌾</span>
+                Daftar Harga Pakan Ikan
+            </h2>
+            <div class="price-grid">
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="apung.jpg" alt="Pakan Apung">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">NUTRISI LENGKAP</span>
+                        <h3 class="price-item-name">Pakan Apung</h3>
+                        <p class="price-item-desc">Nutrisi lengkap untuk pertumbuhan optimal</p>
+                        <div class="price-amount">
+                            Rp 12.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="tenggelam.jpg" alt="Pakan Tenggelam">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">PROTEIN TINGGI</span>
+                        <h3 class="price-item-name">Pakan Tenggelam</h3>
+                        <p class="price-item-desc">Protein tinggi, mudah dicerna</p>
+                        <div class="price-amount">
+                            Rp 11.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-card">
+                    <div class="price-card-image">
+                        <img src="alami.jpg" alt="Pakan Alami">
+                    </div>
+                    <div class="price-card-content">
+                        <span class="price-badge">ORGANIK</span>
+                        <h3 class="price-item-name">Pakan Alami</h3>
+                        <p class="price-item-desc">Organik, ramah lingkungan</p>
+                        <div class="price-amount">
+                            Rp 8.000<span class="price-unit">/kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Person Section -->
+        <section class="contact-section">
+            <h2 class="contact-title">📞 Kontak Person</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">
+                Hubungi kami untuk pemesanan dan konsultasi gratis
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">ilhamramadhan110304@gmail.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-label">WhatsApp</div>
+                    <div class="contact-value">081374237200</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🏢</div>
+                    <div class="contact-label">NIB</div>
+                    <div class="contact-value">1234567890123456</div>
+                </div>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="mailto:ilhamramadhan110304@gmail.com" class="contact-btn">
+                    <span>📧</span>
+                    <span>Kirim Email</span>
+                </a>
+                <a href="https://wa.me/6281374237200?text=Halo,%20saya%20ingin%20memesan%20ikan" target="_blank" class="contact-btn">
+                    <span>💬</span>
+                    <span>Chat WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 600;">
+                &copy; 2024 Pembesaran Ikan Air Tawar - Kualitas Terbaik, Kepercayaan Utama
+            </p>
+            <p style="color: #666; margin-top: 0.5rem;">
+                Jl. Budidaya Ikan No. 123, Pekanbaru, Riau 28282
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const createMobileMenuToggle = () => {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContent = document.querySelector('.main-content');
+                
+                if (!document.querySelector('.menu-toggle')) {
+                    const toggle = document.createElement('button');
+                    toggle.className = 'menu-toggle';
+                    toggle.innerHTML = '☰';
+                    mainContent.prepend(toggle);
+                    
+                    toggle.addEventListener('click', () => {
+                        sidebar.classList.toggle('active');
+                    });
+
+                    mainContent.addEventListener('click', (e) => {
+                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                        }
+                    });
+
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            sidebar.classList.remove('active');
+                        });
+                    });
+                }
+            }
+        };
+
+        createMobileMenuToggle();
+        window.addEventListener('resize', createMobileMenuToggle);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.price-card').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
