@@ -899,7 +899,34 @@ footer {
         </footer>
     </main>
 
-    <script>
+   <script>
+        // Toggle Sidebar Function
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Close sidebar when clicking nav link on mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    document.getElementById('sidebar').classList.remove('active');
+                }
+            });
+        });
+
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -938,45 +965,9 @@ footer {
             });
         }, observerOptions);
 
-        document.querySelectorAll('.product-card, .rack-item').forEach(item => {
+        document.querySelectorAll('.product-card, .social-card, .promo-card').forEach(item => {
             observer.observe(item);
         });
-
-        // Mobile menu toggle
-        const createMobileMenuToggle = () => {
-            if (window.innerWidth <= 1024) {
-                const sidebar = document.querySelector('.sidebar');
-                const mainContent = document.querySelector('.main-content');
-                
-                if (!document.querySelector('.menu-toggle')) {
-                    const toggle = document.createElement('button');
-                    toggle.className = 'menu-toggle';
-                    toggle.innerHTML = '☰';
-                    mainContent.prepend(toggle);
-                    
-                    toggle.addEventListener('click', () => {
-                        sidebar.classList.toggle('active');
-                    });
-
-                    // Close sidebar when clicking outside
-                    mainContent.addEventListener('click', (e) => {
-                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
-                            sidebar.classList.remove('active');
-                        }
-                    });
-
-                    // Close sidebar when clicking nav link
-                    document.querySelectorAll('.nav-link').forEach(link => {
-                        link.addEventListener('click', () => {
-                            sidebar.classList.remove('active');
-                        });
-                    });
-                }
-            }
-        };
-
-        createMobileMenuToggle();
-        window.addEventListener('resize', createMobileMenuToggle);
     </script>
 </body>
 </html>

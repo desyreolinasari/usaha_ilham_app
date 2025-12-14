@@ -401,62 +401,11 @@ footer {
     </style>
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="logo-section">
-            <div class="logo-icon">🐟</div>
-            <div class="logo-text">Pembesaran Ikan<br>Air Tawar</div>
-        </div>
-        <nav class="nav-menu">
-            <a href="index.html" class="nav-link">
-                <span>Beranda</span>
-            </a>
-            <a href="profil.html" class="nav-link">
-                <span>Profil Kami</span>
-            </a>
-            <a href="media.html" class="nav-link">
-                <span>Media Sosial</span>
-            </a>
-            <a href="linktree.html" class="nav-link">
-                <span>Linktree</span>
-            </a>
-            <a href="komunikasi.html" class="nav-link">
-                <span>Kontak Bisnis</span>
-            </a>
-            <a href="price.html" class="nav-link">
-                <span>Price List</span>
-            </a>
-            <a href="dokumentasi.html" class="nav-link">
-                <span>Dokumentasi</span>
-            </a>
-            <a href="pembayaran.html" class="nav-link">
-                <span>Pembayaran</span>
-            </a>
-            <a href="map.html" class="nav-link">
-                <span>Google Maps</span>
-            </a>
-            <a href="konsumen.html" class="nav-link">
-                <span>Review Konsumen</span>
-            </a>
-            <a href="kemitraan.html" class="nav-link">
-                <span>Kemitraan</span>
-            </a>
-            <a href="promosi.html" class="nav-link">
-                <span>Promosi</span>
-            </a>
-            <a href="polisi.html" class="nav-link active">
-                <span>Policy Business</span>
-            </a>
-             <a href="pengiriman.html" class="nav-link">
-                <span>  Pengiriman </span>
-            </a>
-            <a href="pengaduan.html" class="nav-link">
-                <span>  Pengaduan </span>
-            </a>
-        </nav>
-    </aside>
-
-   <!-- Mobile Menu Toggle Button -->
+     <!-- Mobile Menu Toggle Button -->
     <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <!-- Overlay untuk menutup sidebar saat klik di luar -->
+    <div class="overlay" id="overlay"></div>
 
     <aside class="sidebar" id="sidebar">
         <div class="logo-section">
@@ -511,9 +460,6 @@ footer {
             </a>
         </nav>
     </aside>
-
-    <!-- Overlay untuk menutup sidebar saat klik di luar -->
-    <div class="overlay" id="overlay"></div>
 
     <main class="main-content">
         <section class="header-section">
@@ -681,7 +627,7 @@ footer {
                         <span class="contact-icon">📱</span>
                         <div>
                             <strong>WhatsApp (Preferred)</strong><br>
-                            <a href="https://wa.me/6281317448832" class="contact-link" target="_blank">082217448832</a>
+                            <a href="https://wa.me/6282217448832" class="contact-link" target="_blank">082217448832</a>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -808,84 +754,77 @@ footer {
             <p>&copy; 2024 Pembesaran Ikan Air Tawar. All Rights Reserved.</p>
         </footer>
     </main>
- <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.remove('active');
-                });
-                this.classList.add('active');
+
+    <script>
+        // Mobile Menu Toggle
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const navLinks = document.querySelectorAll('.nav-link');
+
+// Toggle sidebar
+menuToggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+});
+
+// Close sidebar when clicking overlay
+overlay.addEventListener('click', function() {
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+});
+
+// Close sidebar when clicking nav link
+navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+});
+
+// Prevent sidebar close when clicking inside sidebar
+sidebar.addEventListener('click', function(e) {
+    e.stopPropagation();
+});
+
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
-        });
+        }
+    });
+});
 
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+// Scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '0';
-                    entry.target.style.transform = 'translateY(30px)';
-                    setTimeout(() => {
-                        entry.target.style.transition = 'all 0.6s ease';
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, 100);
-                }
-            });
-        }, observerOptions);
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '0';
+            entry.target.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                entry.target.style.transition = 'all 0.6s ease';
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }, 100);
+        }
+    });
+}, observerOptions);
 
-        document.querySelectorAll('.product-card, .rack-item').forEach(item => {
-            observer.observe(item);
-        });
-
-        // Mobile menu toggle
-        const createMobileMenuToggle = () => {
-            if (window.innerWidth <= 1024) {
-                const sidebar = document.querySelector('.sidebar');
-                const mainContent = document.querySelector('.main-content');
-                
-                if (!document.querySelector('.menu-toggle')) {
-                    const toggle = document.createElement('button');
-                    toggle.className = 'menu-toggle';
-                    toggle.innerHTML = '☰';
-                    mainContent.prepend(toggle);
-                    
-                    toggle.addEventListener('click', () => {
-                        sidebar.classList.toggle('active');
-                    });
-
-                    // Close sidebar when clicking outside
-                    mainContent.addEventListener('click', (e) => {
-                        if (!e.target.closest('.menu-toggle') && sidebar.classList.contains('active')) {
-                            sidebar.classList.remove('active');
-                        }
-                    });
-
-                    // Close sidebar when clicking nav link
-                    document.querySelectorAll('.nav-link').forEach(link => {
-                        link.addEventListener('click', () => {
-                            sidebar.classList.remove('active');
-                        });
-                    });
-                }
-            }
-        };
-
-        createMobileMenuToggle();
-        window.addEventListener('resize', createMobileMenuToggle);
+document.querySelectorAll('.policy-card').forEach(item => {
+    observer.observe(item);
+});
     </script>
 </body>
-</html>    
+</html>
